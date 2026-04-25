@@ -34,8 +34,8 @@ function ConsultationForm() {
 
         const controller = new AbortController();
         let buffer = '';
-
-        await fetchEventSource('/api', {
+        // New (AWS) to call API:
+        await fetchEventSource('/api/consultation', {
             signal: controller.signal,
             method: 'POST',
             headers: {
